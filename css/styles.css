@@ -82,6 +82,7 @@ body {
   padding: 0;
   color: var(--text-main);
   background-color: var(--bg-page);
+  line-height: 1.5;
 
   max-width: 393px;
   margin-inline: auto;
