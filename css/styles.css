@@ -213,19 +213,25 @@ nav a {
     font-weight: bold;
   }
 
-  button {
-    display: inline-block;
-    background-color: var(--brand);
-    color: white;
-    border: none;
-    padding: 12px 16px;
-    min-height: 44px;
-    border-radius: var(--radius-md);
+  &:hover {
+    background-color: var(--brand-hover);
+    box-shadow: var(--shadow-md);
+  }
+}
 
-    &:hover {
-      background-color: var(--brand-hover);
-      box-shadow: var(--shadow-md);
-    }
+.card button,
+.btn-primary {
+  display: inline-block;
+  background-color: var(--brand);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--brand-hover);
   }
 }
 
@@ -243,10 +249,10 @@ h2 + .card {
   margin-block: 8px;
   font-size: var(--text-xs);
   font-weight: 600;
-}
 
-.badge:empty {
-  display: none;
+  &:empty {
+    display: none;
+  }
 }
 
 article:has(.badge:not(:empty)) {
@@ -289,6 +295,9 @@ svg {
   background-color: var(--color-neutral-100);
 }
 
+.book-detail .card-cover {
+  width: 200px;
+}
 /* Iconos */
 .icon {
   display: inline-block;
@@ -298,56 +307,129 @@ svg {
 }
 
 .drawer {
-    width: min(75vw, 295px);
-    height: 100%;
-    max-height: 100%;
-    margin: 0;
-    padding: 1.5rem;
+  width: min(75vw, 295px);
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+
+  nav {
     border: 0;
-    background-color: var(--bg-surface);
-    box-shadow: var(--shadow-lg);
-
-    position: fixed;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-
-    &::backdrop {
-        background-color: var(--bg-backdrop);
-    }
-
-    nav {
-        border: 0;
-        position: static;
-        max-width: none;
-        margin: 0;
-    }
+    position: static;
+    max-width: none;
+    margin: 0;
+  }
 }
 
 .modal {
-    max-width: min(90vw, 350px);
-    padding: 1.5rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    background-color: var(--bg-surface);
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+
+  button {
+    background-color: var(--brand);
+    color: white;
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    min-height: 44px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--brand-hover);
+    }
+  }
+}
+
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.book-cover-wrap .badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+}
+
+.book-author {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+}
+
+.book-price {
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.book-synopsis {
+  max-width: 65ch;
+}
+
+.book-synopsis p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    color: var(--brand);
+    font-size: 3rem;
+    font-weight: 700;
+    float: left;
+    line-height: 1;
+    margin-inline-end: 8px;
+}
+
+.book-specs {
+  padding-inline-start: 1.5rem;
+
+  li::marker {
+    color: var(--brand);
+  }
+}
+
+section > h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--brand);
+    margin-block-start: 8px;
+    border-radius: var(--radius-md);
+}
+
+.badge--featured::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background-color: white;
+    border-radius: 50%;
+    margin-inline-end: 6px;
+    vertical-align: middle;
+}
+
+::selection {
+    background-color: var(--color-primary-100);
     color: var(--text-main);
-    box-shadow: var(--shadow-lg);
-
-    &::backdrop {
-        background-color: var(--bg-backdrop);
-    }
-
-    button {
-        background-color: var(--brand);
-        color: white;
-        border: 0;
-        border-radius: var(--radius-md);
-        padding: 12px 16px;
-        min-height: 44px;
-        cursor: pointer;
-
-        &:hover {
-            background-color: var(--brand-hover);
-        }
-    }
 }

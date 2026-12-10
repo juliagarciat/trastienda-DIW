@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Una Corte de Armonia Rota | La Trastienda</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" aria-label="Volver al inicio">←</a>
+      <h1>Detalle del libro</h1>
+    </header>
+
+    <main class="book-detail">
+      <div class="book-cover-wrap">
+        <img
+          class="card-cover"
+          src="img/una_corte_de_armonia_rota.jpg"
+          alt="Portada de Una Corte de Armonia Rota"
+        />
+
+        <span class="badge badge--featured">Más vendido</span>
+      </div>
+
+      <section>
+        <h2>Una Corte de Armonía Rota</h2>
+
+        <p class="book-author">Sarah J. Maas</p>
+
+        <p class="book-price">19,95 €</p>
+
+        <button
+          type="button"
+          class="btn-primary"
+          commandfor="modal-cesta"
+          command="show-modal"
+        >
+          Añadir a la cesta
+        </button>
+      </section>
+
+      <section class="book-synopsis">
+        <h2>Sinopsis</h2>
+
+        <p>
+          Lo que se rompió será reconstruido. En lo más profundo del continente,
+          Koschei el Inmortal está inquieto. Aunque lleva milenios atrapado en
+          un lago, el rumor de su regreso se extiende por los territorios fae,
+          atrayendo a poderosos aliados decididos a recuperar lo que una vez fue
+          suyo: las tierras humanas. Para derrotar a la sombra cada vez más
+          amenazante de Koschei, deberán reconciliarse y resucitar antiguas
+          alianzas. Y para sobrevivir, tendrán que encontrar la forma de reparar
+          la armonía que se ha roto.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ficha técnica</h2>
+
+        <ul class="book-specs">
+          <li><strong>ISBN:</strong> 978-84-08-32533-8</li>
+          <li><strong>Páginas:</strong> 400</li>
+          <li><strong>Editorial:</strong> Crossbooks</li>
+          <li><strong>Encuadernación:</strong> Tapa blanda</li>
+        </ul>
+      </section>
+    </main>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+      <h2 id="titulo-modal-cesta">¡Libro añadido!</h2>
+
+      <p>El libro se ha añadido correctamente a tu cesta.</p>
+
+      <p>
+        <a href="carrito.html">Ver mi cesta</a>
+      </p>
+
+      <form method="dialog">
+        <button type="submit">Seguir comprando</button>
+      </form>
+    </dialog>
+  </body>
+</html>
