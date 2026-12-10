@@ -11,3 +11,15 @@ header {
   padding: 10px 0;
   text-align: center;
 }
+
+/* Enlaces */
+a {
+  color: #8052A0;
+}
+
+/*Enlaces al pasar el ratón por encima*/
+a:hover {
+  color: #4B2864;
+  text-decoration: underline;
+}
+
