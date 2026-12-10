@@ -14,12 +14,60 @@ header {
 
 /* Enlaces */
 a {
-  color: #8052A0;
+  color: #8052a0;
 }
 
 /*Enlaces al pasar el ratón por encima*/
 a:hover {
-  color: #4B2864;
+  color: #4b2864;
   text-decoration: underline;
 }
 
+/* La pagina en la que estamos se resalta con un color diferente y negrita */
+nav a[aria-current="page"] {
+  color: #6a3d85;
+  font-weight: bold;
+}
+
+/* Los enlaces de navegación que no son la página actual se muestran en gris */
+nav a:not([aria-current="page"]) {
+  color: #888888;
+}
+
+/* Los enlaces de navegación al pasar el ratón por encima o al recibir el foco se resaltan con un color diferente y un contorno */
+nav a:hover,
+nav a:focus-visible {
+  color: #6a3d85;
+  outline: 2px solid #6a3d85;
+  outline-offset: 3px;
+}
+
+.card {
+  background-color: white;
+}
+
+h2 + .card {
+  border: 2px solid #6a3d85;
+}
+
+.badge {
+  background-color: #6a3d85;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  
+}
+
+.badge:empty {
+  display: none;
+}
+
+article:has(.badge:not(:empty)) {
+  border: 2px solid #8052A0;
+}
+
+button[aria-label] {
+    background-color: #6b3d8500;
+    color: white;
+    padding: 6px;
+}
