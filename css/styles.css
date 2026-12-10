@@ -34,13 +34,52 @@
 
   /* Color oklch */
   --color-accent-oklch: oklch(0.6 0.2 320);
+
+  /* Tipografía */
+  --font-body: "Inter", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+
+  /* Tamaños de fuente */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   margin: 0;
   padding: 0;
+  color: var(--text-main);
   background-color: var(--bg-page);
+}
+
+p {
+    max-width: 65ch;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
 }
 
 header {
@@ -69,57 +108,62 @@ a:hover {
 
 /* Anidamiento de navegacion */
 nav {
-    background-color: var(--bg-surface);
-    border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
 
-    ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
     }
 
-    a {
-        color: var(--text-muted);
-        text-decoration: none;
-
-        &[aria-current="page"] {
-            color: var(--brand);
-            font-weight: 700;
-        }
-
-        &:hover {
-            color: var(--text-main);
-        }
+    &:hover {
+      color: var(--text-main);
     }
+  }
+}
+
+nav a {
+  font-size: var(--text-sm);
 }
 
 /* Terjetas .card con anidamiento*/
 .card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 
-    .card-title {
-        color: var(--text-main);
+  .card-title {
+    color: var(--text-main);
+  }
+
+  .card-author {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .card-price {
+    color: var(--brand);
+    font-weight: bold;
+  }
+
+  button {
+    background-color: var(--brand);
+    color: white;
+    border: none;
+
+    &:hover {
+      background-color: var(--brand-hover);
     }
-
-    .card-author {
-        color: var(--text-muted);
-    }
-
-    .card-price {
-        color: var(--brand);
-        font-weight: bold;
-    }
-
-    button {
-        background-color: var(--brand);
-        color: white;
-        border: none;
-
-        &:hover {
-            background-color: var(--brand-hover);
-        }
-    }
+  }
 }
 
 h2 + .card {
@@ -128,6 +172,7 @@ h2 + .card {
 
 /* Badges */
 .badge {
+  font-size: var(--text-xs);
   background-color: var(--color-accent-oklch);
   color: white;
   padding: 5px 10px;
