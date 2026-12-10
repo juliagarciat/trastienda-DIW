@@ -15,7 +15,7 @@
   <body>
     <header>
       <a href="index.html">La Trastienda</a>
-      <button type="button" aria-label="Buscar">
+      <button type="button" aria-label="Buscar" >
         <svg
           class="icon"
           viewBox="0 0 24 24"
@@ -29,7 +29,7 @@
         </svg>
       </button>
 
-      <button type="button" aria-label="Abrir menú">
+      <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer"></button>>
         <svg
           class="icon"
           viewBox="0 0 24 24"
@@ -42,6 +42,29 @@
         </svg>
       </button>
     </header>
+
+<aside id="menu-drawer" popover class="drawer">
+
+    <button
+        type="button"
+        aria-label="Cerrar menú"
+        popovertarget="menu-drawer"
+        popovertargetaction="hide">
+        ✕
+    </button>
+
+    <h2>La Trastienda</h2>
+
+    <nav aria-label="Menú lateral">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="explorar.html">Explorar</a></li>
+            <li><a href="carrito.html">Mi cesta</a></li>
+            <li><a href="perfil.html">Mi perfil</a></li>
+        </ul>
+    </nav>
+
+</aside>
 
     <main>
       <h1>Novela negra y thriller</h1>
@@ -91,7 +114,7 @@
           </h3>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </article>
 
         <article class="card">
@@ -101,7 +124,7 @@
           </h3>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </article>
 
         <article class="card">
@@ -110,7 +133,7 @@
           </h3>
           <p class="card-author">Eva García Sáenz de Urturi</p>
           <p class="card-price">20,90 €</p>
-          <button type="button">Añadir a la cesta</button>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </article>
       </section>
     </main>
@@ -123,5 +146,23 @@
         <li><a href="perfil.html">Perfil</a></li>
       </ul>
     </nav>
+    <dialog
+    id="modal-cesta"
+    class="modal"
+    aria-labelledby="titulo-modal-cesta">
+
+    <h2 id="titulo-modal-cesta">¡Libro añadido!</h2>
+
+    <p>El libro se ha añadido correctamente a tu cesta.</p>
+
+    <p>
+        <a href="carrito.html">Ver mi cesta</a>
+    </p>
+
+    <form method="dialog">
+        <button type="submit">Seguir comprando</button>
+    </form>
+
+</dialog>
   </body>
 </html>
