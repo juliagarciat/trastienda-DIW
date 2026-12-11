@@ -14,6 +14,7 @@
     </header>
 
     <main class="book-detail">
+      <!-- [C1-a] [C12-a/c] Contenedor .book-cover-wrap (position: relative + width: fit-content) -->
       <div class="book-cover-wrap">
         <img
           class="card-cover"
@@ -21,6 +22,7 @@
           alt="Portada de Una Corte de Armonia Rota"
         />
 
+        <!-- [C1-a] [C2-c] [C12-b] Badge reutilizado fuera de .card con modificador .badge--featured -->
         <span class="badge badge--featured">Más vendido</span>
       </div>
 
@@ -31,6 +33,7 @@
 
         <p class="book-price">19,95 €</p>
 
+        <!-- [B4-a] [C7-a] Botón .btn-primary con Invoker Commands commandfor/command -->
         <button
           type="button"
           class="btn-primary"
@@ -41,6 +44,7 @@
         </button>
       </section>
 
+      <!-- [C10-a] Sección .book-synopsis cuya primera letra lleva capitular (::first-letter) -->
       <section class="book-synopsis">
         <h2>Sinopsis</h2>
 
@@ -59,6 +63,7 @@
       <section>
         <h2>Ficha técnica</h2>
 
+        <!-- [C11-a] Lista .book-specs con viñetas coloreadas mediante ::marker -->
         <ul class="book-specs">
           <li><strong>ISBN:</strong> 978-84-08-32533-8</li>
           <li><strong>Páginas:</strong> 400</li>
@@ -77,6 +82,7 @@
       </ul>
     </nav>
 
+    <!-- [C7-c] <dialog> copiado aquí porque detalle.html es un HTML estático independiente -->
     <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
       <h2 id="titulo-modal-cesta">¡Libro añadido!</h2>
 
