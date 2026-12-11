@@ -193,7 +193,7 @@ nav a {
   position: relative;
   isolation: isolate;
 
-  .card .badge {
+  .card.badge {
     position: absolute;
     inset-block-start: 0.75rem;
     inset-inline-start: 0.75rem;
