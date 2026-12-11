@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/styles.css">
     <title>Mi cesta - La Trastienda</title>
+    <!-- [A11-a] Carga de fuentes Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +31,7 @@
         </svg>
       </button>
 
+      <!-- [C6-a] Botón abrir menú con popovertarget='menu-drawer' -->
       <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer"></button>>
         <svg
           class="icon"
@@ -44,6 +46,7 @@
       </button>
     </header>
 
+<!-- [C6-a] Menú lateral popover -->
 <aside id="menu-drawer" popover class="drawer">
 
     <button
@@ -120,6 +123,7 @@
         <ul>
             <li><a href="index.html">Inicio</a></li>
             <li><a href="explorar.html">Explorar</a></li>
+            <!-- [A1-a/b] Enlace 'Cesta' activo con aria-current='page' en carrito.html -->
             <li><a href="carrito.html" aria-current="page">Cesta</a></li>
             <li><a href="perfil.html">Perfil</a></li>
         </ul>
