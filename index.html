@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/styles.css" />
     <title>Inicio - La Trastienda</title>
+    <!-- [A11-a] Carga de fuentes Google Fonts (preconnect + hoja de estilos con display=swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,12 +15,15 @@
   </head>
   <body>
     <header>
+      <!-- [A12-b] Enlace <a> porque navega a otra página -->
       <a href="index.html">La Trastienda</a>
+      <!-- [A12-a/c] [B10-a] Botón <button> de solo icono con aria-label ('Buscar') -->
       <button type="button" aria-label="Buscar" >
         <svg
           class="icon"
           viewBox="0 0 24 24"
           fill="none"
+          <!-- [B10-a/b] stroke='currentColor' hereda el color CSS del botón; aria-hidden='true' oculta el SVG -->
           stroke="currentColor"
           stroke-width="2"
           aria-hidden="true"
@@ -29,6 +33,7 @@
         </svg>
       </button>
 
+      <!-- [A12-a] [C6-a] Botón hamburguesa conectado al drawer mediante popovertarget='menu-drawer' -->
       <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer"></button>>
         <svg
           class="icon"
@@ -43,8 +48,10 @@
       </button>
     </header>
 
+<!-- [C6-a/c] Menú lateral nativo con atributo popover (top-layer y ::backdrop) -->
 <aside id="menu-drawer" popover class="drawer">
 
+    <!-- [C6-b] Botón cerrar con popovertarget='menu-drawer' y popovertargetaction='hide' -->
     <button
         type="button"
         aria-label="Cerrar menú"
@@ -70,6 +77,7 @@
       <h1>Novedades y Recomendaciones</h1>
 
       <section>
+        <!-- [A4-b] H2 seguido inmediatamente de .card (afectado por h2 + .card) -->
         <h2>Novedades</h2>
         <article class="card">
         <img class="card-cover"src="img/una_corte_de_armonia_rota.jpg">
@@ -80,10 +88,12 @@
 
         <article class="card">
              <img class="card-cover"src="img/amanecer-en-la-cosecha.jpeg">
+          <!-- [A3-c] Único badge con texto ('Novedad'): único resultado de $$('article:has(.badge:not(:empty))') -->
           <span class="badge">Novedad</span>
           <h3 class="card-title">
             <a href="detalle.html">Amanecer en la cosecha</a>
           </h3>
+          <!-- [A6-b] [A9-b] .card-author hereda font-family: Inter de body y usa --text-sm (14px) -->
           <p class="card-author">Suzane Collins</p>
           <p class="card-price">20,95 €</p>
         </article>
@@ -108,6 +118,7 @@
       </section>
 
       <section>
+        <!-- [A4-b] Segundo H2 seguido inmediatamente de .card (afectado por h2 + .card) -->
         <h2>Recomendados</h2>
         <article class="card">
              <img class="card-cover"src="img/proyecto_hail_mary.jpg">
@@ -116,11 +127,13 @@
           </h3>
           <p class="card-author">Andy Weir</p>
           <p class="card-price">18,90 €</p>
+          <!-- [B4-b] [C7-a] Botón con min-height: 44px y commandfor='modal-cesta' command='show-modal' -->
           <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
         </article>
 
         <article class="card">
              <img class="card-cover"src="img/la_biblioteca_de_la_medianoche.jpg">
+          <!-- [A2-a/b] [A3-c] Badge vacío oculto por .badge:empty (un espacio rompería :empty) -->
           <span class="badge"></span>
           <h3 class="card-title">
             <a href="detalle.html">La biblioteca de la medianoche</a>
@@ -144,12 +157,14 @@
 
     <nav aria-label="Secciones de la app">
       <ul>
+        <!-- [A1-a/c] Enlace activo marcado con aria-current='page' (para C: mover a 'Perfil' en línea 150) -->
         <li><a href="index.html" aria-current="page">Inicio</a></li>
         <li><a href="explorar.html">Explorar</a></li>
         <li><a href="carrito.html">Cesta</a></li>
         <li><a href="perfil.html">Perfil</a></li>
       </ul>
     </nav>
+    <!-- [C7-a/b/c] Ventana modal nativa <dialog> (se cierra con Esc o <form method='dialog'>) -->
     <dialog
     id="modal-cesta"
     class="modal"
